@@ -1,0 +1,87 @@
+Source outline of a survival game entry (dossier-view/v1 approximation).
+Source files: 9 (38185 bytes)
+Totals: 10 files and directories (38185 bytes)
+game/index.html (18 lines, 648 bytes)
+  <title>LETTERLOOM — weave words, finish the cloth</title>
+  body { display: flex; align-items: center; justify-content: center; }
+  #loom { width: 1280px; height: 720px; display: block; background: #f7ead7;
+  <canvas id="loom" width="1280" height="720"></canvas>
+  <script type="module" src="./src/main.js"></script>
+game/src/main.js (104 lines, 3031 bytes)
+  const canvas = document.getElementById('loom');
+  const ctx = canvas.getContext('2d');
+  const shot = shotFromUrl();
+  let trace = newTrace();
+  let frozenMs = null;
+  const staged = buildShotState(shot);
+  let lastFrame = performance.now();
+  function nowMs() {
+  function frame(now) {
+  const dt = Math.min(100, now - lastFrame);
+  function clearTrace() {
+  function submit() {
+game/src/weave.js (155 lines, 6028 bytes)
+  export const THREADS_START = 12;
+  export const TOTAL_SQUARES = GRID_SIZE * GRID_SIZE;
+  export function newLoom() {
+  export function rowCells(row) {
+  const out = [];
+  export function colCells(col) {
+  function freshWarps(loom, freshCells) {
+  const found = [];
+  const key = `r${r}`;
+  const key = `c${c}`;
+  export function submitPath(loom, path, nowMs) {
+  const word = wordOfPath(path);
+game/src/grid.js (76 lines, 2911 bytes)
+  export const GRID_SIZE = 5;
+  export const BOARD_LETTERS = [
+  export function cellRow(cell) { return Math.floor(cell / GRID_SIZE); }
+  export function cellCol(cell) { return cell % GRID_SIZE; }
+  export function cellAt(row, col) { return row * GRID_SIZE + col; }
+  export function letterAt(cell) { return BOARD_LETTERS[cellRow(cell)][cellCol(cell)]; }
+  export function areNeighbours(a, b) {
+  const dr = Math.abs(cellRow(a) - cellRow(b));
+  const dc = Math.abs(cellCol(a) - cellCol(b));
+  export function isLegalPath(path) {
+  const seen = new Set();
+  const cell = path[i];
+game/src/words.js (56 lines, 2490 bytes)
+  export const MIN_WORD_LEN = 3;
+  export const RARE_BONUS = { J: 25, Q: 25, X: 25, Z: 25, V: 15, B: 15, P: 10 };
+  export const LONG_WORD_BONUS_5 = 20;
+  export const LONG_WORD_BONUS_6 = 40;
+  export const WARP_BONUS = 50;
+  export const CLOTH_BONUS = 100;
+  export function scoreWord(word) {
+  const letters = word.toUpperCase().split('');
+  let points = letters.length * 10;
+  export const WORDS = new Set([
+  export function isKnownWord(word) {
+game/src/render.js (379 lines, 13488 bytes)
+  export const W = 1280;
+  export const H = 720;
+  export const BOARD = { x: 64, y: 116, cell: 92, gap: 10 };
+  export const WEAVE_BTN = { x: 600, y: 196, w: 224, h: 56 };
+  export const CLEAR_BTN = { x: 840, y: 196, w: 116, h: 56 };
+  export const HOWTO_BTN = { x: 972, y: 196, w: 140, h: 56 };
+  export const START_BTN = { x: 440, y: 604, w: 400, h: 64 };
+  export const AGAIN_BTN = { x: 440, y: 604, w: 400, h: 64 };
+  const INK = '#3a2a18';
+  const CREAM = '#f7ead7';
+  const BOARD_BG = '#efe0c2';
+  const CELL_OPEN = '#fff8e8';
+game/src/input.js (103 lines, 4277 bytes)
+  function inside(rect, x, y) {
+  export function newTrace() {
+  export function traceWord(trace) {
+  export function traceEnter(trace, cell) {
+  const path = trace.path;
+  export function traceType(trace, letter, woven = null) {
+  const ch = letter.toUpperCase();
+  const typed = trace.typed + ch;
+  const paths = findPaths(typed);
+  const freshOf = (p) => (woven ? p.filter((c) => !woven[c]).length : p.length);
+  const continuing = paths.find((p) => trace.path.every((cell, i) => p[i] === cell));
+  const best = [...paths].sort((a, b) => freshOf(b) - freshOf(a))[0];
+[Outline truncated at ~4000 chars: 2 of 9 source files not shown; 7 files, 76 declaration lines shown. The real judge view cuts the outline at a fixed token size; what it leaves out is still part of the game.]

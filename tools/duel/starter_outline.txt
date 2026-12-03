@@ -1,0 +1,92 @@
+Source outline of a survival game entry (dossier-view/v1 approximation).
+Source files: 8 (22260 bytes)
+Totals: 9 files and directories (22260 bytes)
+game/index.html (19 lines, 817 bytes)
+  <title>Block Dodger</title>
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  <canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
+  <p id="status" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+game/src/main.js (134 lines, 4388 bytes)
+  const MAX_FRAME = 0.25;
+  const params = new URLSearchParams(window.location.search);
+  const shot = params.get('shot');
+  const seedParam = Number.parseInt(params.get('seed') ?? '', 10);
+  const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() * 4294967296);
+  const canvas = document.getElementById('game');
+  const status = document.getElementById('status');
+  const world = createWorld(createRandom(seed));
+  const renderer = createRenderer(canvas);
+  function readBest() {
+  function saveBest(value) {
+  function runShot(name) {
+game/src/config.js (61 lines, 1487 bytes)
+  export const FIELD = { width: 1280, height: 720, groundY: 664 };
+  export const STEP = 1 / 60;
+  export const PLAYER = {
+  export const LIVES = 3;
+  export const BLOCK = {
+  export const COIN = {
+  export const LEVEL = { seconds: 12, max: 12 };
+  export const POOL_SIZE = 64;
+  export const PALETTE = {
+  export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+  export const BEST_KEY = 'block-dodger.best';
+game/src/random.js (12 lines, 420 bytes)
+  export function createRandom(seed) {
+  let a = seed | 0;
+  let t = Math.imul(a ^ (a >>> 15), 1 | a);
+game/src/world.js (124 lines, 4319 bytes)
+  export const KIND_BLOCK = 0;
+  export const KIND_COIN = 1;
+  export const EVENT_HIT = 1;
+  export const EVENT_COIN = 2;
+  export const EVENT_OVER = 4;
+  function overlaps(a, b) {
+  export function createWorld(random) {
+  const player = { x: 0, y: FIELD.groundY - PLAYER.height, width: PLAYER.width, height: PLAYER.height, invulnerable: 0 };
+  const items = [];
+  const state = { player, items, score: 0, lives: LIVES, level: 1, elapsed: 0, blockTimer: 0, coinTimer: 0 };
+  function reset() {
+  function freeItem() {
+game/src/input.js (53 lines, 1693 bytes)
+  export const ACTION_CONFIRM = 1;
+  export const ACTION_PAUSE = 2;
+  const LEFT = new Set(['ArrowLeft', 'KeyA']);
+  const RIGHT = new Set(['ArrowRight', 'KeyD']);
+  const CONFIRM = new Set(['Space', 'Enter']);
+  const PAUSE = new Set(['KeyP', 'Escape']);
+  export function createInput(target) {
+  let left = false;
+  let right = false;
+  let actions = 0;
+  direction() {
+  takeActions() {
+game/src/render.js (141 lines, 5552 bytes)
+  export const SCREEN_TITLE = 'title';
+  export const SCREEN_PLAY = 'play';
+  export const SCREEN_PAUSED = 'paused';
+  export const SCREEN_OVER = 'over';
+  const PANEL = { width: 600, top: 134, line: 34, bottom: 70 };
+  const LIFE_SIZE = 20;
+  const LIFE_GAP = 8;
+  function cachedLabel(prefix) {
+  let value = -1;
+  let text = '';
+  export function createRenderer(canvas) {
+  const context = canvas.getContext('2d');
+game/src/shots.js (79 lines, 3584 bytes)
+  const START_SECONDS = 5;
+  const PLAY_SECONDS = 26;
+  const END_LIMIT_SECONDS = 600;
+  const HORIZON_PLAY = 0.7;
+  const HORIZON_END = 0.25;
+  const SAMPLE = 1 / 30;
+  const DIRECTIONS = [0, -1, 1];
+  const MARGIN = 10;
+  function timeToHit(state, direction, horizon) {
+  const player = state.player;
+  const x = Math.min(FIELD.width - player.width, Math.max(0, player.x + direction * PLAYER.speed * t));
+  const item = state.items[index];
+[Outline truncated at ~4000 chars: 0 of 8 source files not shown; 8 files, 80 declaration lines shown. The real judge view cuts the outline at a fixed token size; what it leaves out is still part of the game.]

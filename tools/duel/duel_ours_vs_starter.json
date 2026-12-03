@@ -1,0 +1,60 @@
+{
+  "model": "GLM-5.3-Flash",
+  "mode": "vision",
+  "a_title": "LETTERLOOM: weave words into a tapestry — 5x5 letter loom, 85-word hand-checked book, 12 threads, full-warp row and column bonuses, finish all 25 squares",
+  "b_title": "Block Dodger: a plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen, score, lives and levels",
+  "score_a": 1.0,
+  "score_b": 0.0,
+  "winner": "A",
+  "total_tokens": 10885,
+  "calls": [
+    {
+      "verdict": "A",
+      "margin": 5,
+      "reason": "Entry B is an action arcade game — paddle dodging blocks, catching coins — with no words, letters, or wordplay anywhere; it isn't a word game, so it fails the competition's first criterion outright. Entry A is a complete word game: a 5x5 path-tracing loom where woven words fill squares, rows grant FULL WARP bonuses, 12 threads bound the round, and the cloth-finished end screen shows a real start-to-finish loop with readable scoring feedback and a hand-checked word list, in a distinct tapestry look with cleanly separated files (weave.js, words.js, grid.js).",
+      "raw_content": "Entry B is an action arcade game — paddle dodging blocks, catching coins — with no words, letters, or wordplay anywhere; it isn't a word game, so it fails the competition's first criterion outright. Entry A is a complete word game: a 5x5 path-tracing loom where woven words fill squares, rows grant FULL WARP bonuses, 12 threads bound the round, and the cloth-finished end screen shows a real start-to-finish loop with readable scoring feedback and a hand-checked word list, in a distinct tapestry look with cleanly separated files (weave.js, words.js, grid.js).\n\nVERDICT: A\nMARGIN: 5",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 967,
+        "prompt_tokens": 4287,
+        "total_tokens": 5254,
+        "completion_tokens_details": {
+          "reasoning_tokens": 826,
+          "text_tokens": 141
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 1260
+        }
+      },
+      "elapsed_s": 34.4,
+      "order": "AB",
+      "score_a": 1.0,
+      "score_b": 0.0
+    },
+    {
+      "verdict": "B",
+      "margin": 5,
+      "reason": "Entry A is a competent little arcade dodger, but it has no letters or words anywhere — it is simply not a word game, so it fails the bounty's first criterion outright. LETTERLOOM is a complete word game shown end to end: trace adjacent letters to weave words, each square used once, full rows/columns earn FULL WARP +50, 12 threads cap mistakes, and the \"THE CLOTH IS FINISHED!\" panel closes the round. Rules and scoring are on screen (\"HOW POINTS WORK\"), the loom look is original, and the source is cleanly split (weave.js, grid.js, words.js). B wins at criterion 1 and again on originality.",
+      "raw_content": "Entry A is a competent little arcade dodger, but it has no letters or words anywhere — it is simply not a word game, so it fails the bounty's first criterion outright. LETTERLOOM is a complete word game shown end to end: trace adjacent letters to weave words, each square used once, full rows/columns earn FULL WARP +50, 12 threads cap mistakes, and the \"THE CLOTH IS FINISHED!\" panel closes the round. Rules and scoring are on screen (\"HOW POINTS WORK\"), the loom look is original, and the source is cleanly split (weave.js, grid.js, words.js). B wins at criterion 1 and again on originality.\n\nVERDICT: B\nMARGIN: 5",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1344,
+        "prompt_tokens": 4287,
+        "total_tokens": 5631,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1189,
+          "text_tokens": 155
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 1260
+        }
+      },
+      "elapsed_s": 45.6,
+      "order": "BA",
+      "score_a": 1.0,
+      "score_b": 0.0
+    }
+  ]
+}
