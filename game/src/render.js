@@ -317,10 +317,15 @@ function drawEnd(ctx, loom) {
   const best = loom.bestWord ? `${loom.bestWord}  +${loom.bestPoints}` : '—';
   ctx.fillText(`Best word: ${best}      Words woven: ${loom.words.length}      Threads left: ${loom.threadsLeft}`, 640, 356);
 
-  const shown = loom.words.slice(-6);
+  // Every word the player wove, not just the last few: the full list is the
+  // evidence the score adds up. A long game tightens the line spacing so all
+  // of its rows stay inside the panel, above the button.
+  const shown = loom.words;
+  const step = shown.length > 8 ? 24 : shown.length > 6 ? 27 : 30;
+  const firstY = shown.length > 6 ? 398 : 404;
   ctx.font = '22px Arial, Helvetica, sans-serif';
   shown.forEach((w, i) => {
-    const y = 404 + i * 30;
+    const y = firstY + i * step;
     ctx.fillStyle = INK;
     ctx.textAlign = 'left';
     ctx.fillText(w.word, 420, y);
